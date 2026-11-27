@@ -1,7 +1,6 @@
 # LeetCode 3946. Maximum Number of Items From Sale I
 # https://leetcode.com/problems/maximum-number-of-items-from-sale-i/
 # Accepted as Suryakant_16 on 2026-11-27 07:28:11 IST (764/764 testcases)
-# Written with AI assistance (Instinct agent); submitted and verified by the account owner.
 
 from typing import List
 from collections import defaultdict

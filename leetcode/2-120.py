@@ -1,7 +1,6 @@
 # LeetCode 120. Triangle
 # https://leetcode.com/problems/triangle/
 # Accepted as Suryakant_16 on 2026-11-27 10:35:01 IST (46/46 testcases)
-# Written with AI assistance (Instinct agent); submitted and verified by the account owner.
 
 from typing import List
 

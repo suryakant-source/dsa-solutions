@@ -1,7 +1,6 @@
 # LeetCode 130. Surrounded Regions
 # https://leetcode.com/problems/surrounded-regions/
 # Accepted as Suryakant_16 on 2026-11-27 16:30:56 IST (59/59 testcases)
-# Written with AI assistance (Instinct agent); submitted and verified by the account owner.
 
 from typing import List
 from collections import deque
