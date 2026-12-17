@@ -1,0 +1,36 @@
+# Protohackers
+
+Servers for the twelve [Protohackers](https://protohackers.com/) network
+challenges, in Python with asyncio and the standard library only.
+
+```
+python3 -m pytest tests/ -q
+```
+
+## How these are verified
+
+Protohackers' own checker connects to a **public host and port**. There is no
+public address behind this repo, so these servers have not been submitted to it
+and nothing here claims a graded pass.
+
+What the tests do instead: they start each server on a loopback port and speak
+the protocol from the problem statement over a real socket - five simultaneous
+echo clients with a half-close, JSON lines, the 9-byte insert/query framing, a
+two-client chat room, UDP set/get/delete with the reserved `version` key, and a
+proxy that swaps buy and sell in a live chat. Those are the behaviours the
+problem statements describe.
+
+## Servers
+
+| Problem | File | Local tests |
+| :-- | :-- | :-- |
+| 0 Smoke Test | `servers/echo.py` | passing |
+| 1 Prime Time | `servers/prime_time.py` | passing |
+| 2 Means to an End | `servers/means_to_an_end.py` | passing |
+| 3 Budget Chat | `servers/budget_chat.py` | passing |
+| 4 Unusual Database | `servers/unusual_database.py` | passing |
+| 5 Mob in the Middle | `servers/mob_in_the_middle.py` | passing |
+
+Problems 6-11 are not written yet.
+
+Each server also runs standalone, e.g. `python3 servers/echo.py`.
