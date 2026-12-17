@@ -55,9 +55,20 @@ def solve(valves, flows, start_time):
                 best_state[key] = nrel
                 stack.append((key, nrel))
     one = max(best_mask.values()) if best_mask else 0
+    # best_mask[m] so far is the best pressure from opening exactly m. Widen it
+    # to "opening some subset of m": the two agents split the valves between
+    # them and do not have to open all of them, so the split has to be allowed
+    # to leave valves out. Without this the second agent is charged for valves
+    # it cannot reach in time and the answer comes out too low.
+    best = [best_mask.get(m, 0) for m in range(full + 1)]
+    for i in range(n):
+        bit = 1 << i
+        for m in range(full + 1):
+            if m & bit and best[m ^ bit] > best[m]:
+                best[m] = best[m ^ bit]
     two = 0
     for m in range(full + 1):
-        two = max(two, best_mask.get(m, 0) + best_mask.get(full ^ m, 0))
+        two = max(two, best[m] + best[full ^ m])
     return one, two
 
 
