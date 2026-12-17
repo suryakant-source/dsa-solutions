@@ -308,7 +308,6 @@ def test_speed_daemon_ticket():
             plate = b"UN1X"
             camera_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 1000))
             await camera_w.drain()
-            await asyncio.sleep(0.05)      # the earlier observation must land first
             second_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 1060))
             await second_w.drain()
 
@@ -366,5 +365,41 @@ def test_speed_daemon_limit_and_heartbeat():
             assert beat[0] == 0x41
             for _, w in cameras:
                 w.close()
+            dispatcher_w.close()
+    run(scenario())
+
+
+def test_speed_daemon_out_of_order_observations():
+    from servers import speed_daemon as sd
+
+    async def scenario():
+        server, port = await start(sd)
+        async with server:
+            dispatcher_r, dispatcher_w = await asyncio.open_connection("127.0.0.1", port)
+            dispatcher_w.write(struct.pack(">BB", 0x81, 1) + struct.pack(">H", 7))
+            await dispatcher_w.drain()
+            await asyncio.sleep(0.05)
+
+            far_r, far_w = await asyncio.open_connection("127.0.0.1", port)
+            far_w.write(struct.pack(">BHHH", 0x80, 7, 10, 60))
+            await far_w.drain()
+            near_r, near_w = await asyncio.open_connection("127.0.0.1", port)
+            near_w.write(struct.pack(">BHHH", 0x80, 7, 0, 60))
+            await near_w.drain()
+
+            plate = b"LATE"
+            # The later observation arrives first; the earlier one must still
+            # be compared against it and produce the ticket.
+            far_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 60))
+            await far_w.drain()
+            await asyncio.sleep(0.05)
+            near_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 0))
+            await near_w.drain()
+
+            raw = await asyncio.wait_for(dispatcher_r.readexactly(1 + 1 + 4 + 2 + 2 + 4 + 2 + 4 + 2), 2)
+            road, mile1, ts1, mile2, ts2, speed = struct.unpack(">HHIHIH", raw[1 + 1 + 4:])
+            assert (mile1, ts1, mile2, ts2, speed) == (0, 0, 10, 60, 60000)
+            far_w.close()
+            near_w.close()
             dispatcher_w.close()
     run(scenario())

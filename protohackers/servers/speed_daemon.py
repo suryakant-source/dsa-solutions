@@ -40,27 +40,35 @@ class SpeedDaemon:
 
     # -- ticket logic ----------------------------------------------------
     def observe(self, client, plate, timestamp):
+        """Record an observation and ticket any over-limit segment it creates.
+
+        Observations may arrive out of order, so the new one is compared with
+        both the observation before it and the one after it on that road.
+        """
         key = (plate, client.road)
         history = self.observations.setdefault(key, [])
-        previous = None
-        for ts, mile in history:
-            if ts < timestamp and (previous is None or ts > previous[0]):
-                previous = (ts, mile)
-        history.append((timestamp, client.mile))
-        if previous is None:
+        entry = (timestamp, client.mile)
+        history.append(entry)
+        history.sort()
+        index = history.index(entry)
+        neighbours = []
+        if index > 0:
+            neighbours.append((history[index - 1], entry))
+        if index + 1 < len(history):
+            neighbours.append((entry, history[index + 1]))
+        for first, second in neighbours:
+            if second[0] <= first[0]:
+                continue
+            # speed is reported in hundredths of a mile per hour
+            speed = (second[1] - first[1]) * 3600 * 100 // (second[0] - first[0])
+            if speed <= client.limit * 100:
+                continue
+            ticket = struct.pack(">B", TICKET) + self._str(plate) + struct.pack(
+                ">HHIHIH", client.road, first[1], first[0], second[1], second[0], speed)
+            # a ticket resets the baseline: that observation starts a new segment
+            history.remove(first)
+            self.dispatch(client.road, ticket)
             return
-        ts1, mile1 = previous
-        if timestamp == ts1:
-            return
-        # speed is reported in hundredths of a mile per hour
-        speed = (client.mile - mile1) * 3600 * 100 // (timestamp - ts1)
-        if speed <= client.limit * 100:
-            return
-        ticket = struct.pack(">B", TICKET) + self._str(plate) + struct.pack(
-            ">HHIHIH", client.road, mile1, ts1, client.mile, timestamp, speed)
-        # a ticket resets the baseline: the next observation starts a new segment
-        history.remove(previous)
-        self.dispatch(client.road, ticket)
 
     @staticmethod
     def _str(text):
