@@ -174,3 +174,59 @@ def test_mob_in_the_middle():
             carol_w.close()
             dave_w.close()
     run(scenario())
+
+
+def test_job_centre_put_get_delete():
+    from servers import job_centre
+
+    async def scenario():
+        server, port = await start(job_centre)
+        async with server:
+            reader, writer = await asyncio.open_connection("127.0.0.1", port)
+
+            async def send(request):
+                writer.write(json.dumps(request).encode() + b"\n")
+                await writer.drain()
+                return json.loads(await asyncio.wait_for(reader.readline(), timeout=2))
+
+            first = await send({"request": "put", "queue": "q1", "job": {"task": "low"}, "pri": 10})
+            assert first["status"] == "ok"
+            second = await send({"request": "put", "queue": "q1", "job": {"task": "high"}, "pri": 100})
+            assert second["status"] == "ok" and second["id"] != first["id"]
+
+            got = await send({"request": "get", "queues": ["q1"]})
+            assert got["status"] == "ok" and got["job"] == {"task": "high"} and got["pri"] == 100
+
+            assert (await send({"request": "get", "queues": ["q1"]}))["job"] == {"task": "low"}
+            assert (await send({"request": "get", "queues": ["q1"]}))["status"] == "no-job"
+
+            assert (await send({"request": "put", "queue": "q2", "job": {}, "pri": 1}))["status"] == "ok"
+            assert (await send({"request": "get", "queues": ["nope!"]}))["status"] == "error"
+            assert (await send({"request": "bogus"}))["status"] == "error"
+
+            writer.write(b"not json\n")
+            await writer.drain()
+            assert json.loads(await asyncio.wait_for(reader.readline(), timeout=2))["status"] == "error"
+            assert (await send({"request": "put", "queue": "q2", "job": {}, "pri": 5}))["status"] == "ok"
+            writer.close()
+    run(scenario())
+
+
+def test_job_centre_waiting_get():
+    from servers import job_centre
+
+    async def scenario():
+        server, port = await start(job_centre)
+        async with server:
+            reader, writer = await asyncio.open_connection("127.0.0.1", port)
+            writer.write(json.dumps({"request": "get", "queues": ["w"], "wait": True}).encode() + b"\n")
+            await writer.drain()
+            await asyncio.sleep(0.1)
+            producer_r, producer_w = await asyncio.open_connection("127.0.0.1", port)
+            producer_w.write(json.dumps({"request": "put", "queue": "w", "job": {"n": 1}, "pri": 7}).encode() + b"\n")
+            await producer_w.drain()
+            response = json.loads(await asyncio.wait_for(reader.readline(), timeout=2))
+            assert response["status"] == "ok" and response["job"] == {"n": 1}
+            writer.close()
+            producer_w.close()
+    run(scenario())

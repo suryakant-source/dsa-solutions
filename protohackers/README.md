@@ -30,7 +30,10 @@ problem statements describe.
 | 3 Budget Chat | `servers/budget_chat.py` | passing |
 | 4 Unusual Database | `servers/unusual_database.py` | passing |
 | 5 Mob in the Middle | `servers/mob_in_the_middle.py` | passing |
+| 9 Job Centre | `servers/job_centre.py` | passing |
 
-Problems 6-11 are not written yet.
+Problems 6, 7, 8, 10 and 11 are not written yet (7 is a reliable protocol over
+UDP, 8 is a custom cipher-spec obfuscation, 10 is a protocol with no public
+specification, 11 needs their Authority Server).
 
 Each server also runs standalone, e.g. `python3 servers/echo.py`.
