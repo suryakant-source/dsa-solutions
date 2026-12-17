@@ -70,42 +70,58 @@ def solve(text):
     program = [line.split() for line in text.splitlines() if line.strip()]
     first = part1(program)
 
-    # Two programs exchanging values until both are blocked.
-    queues = {0: deque(), 1: deque()}
-    states = {0: ({"p": 0}, 0), 1: ({"p": 1}, 0)}
+    # Two programs, one instruction each per turn, running until neither of
+    # them can make progress.  A program waiting on an empty queue is skipped
+    # for that turn but is retried every turn, so a value sent later still gets
+    # consumed.  Deadlock is "no instruction was executed this turn", not a
+    # cached flag: a program that was blocked last turn may have mail now.
+    registers = [{"p": 0}, {"p": 1}]
+    ips = [0, 0]
+    queues = [deque(), deque()]
     sent_by_one = 0
-    blocked = {0: False, 1: False}
-    while not all(blocked.values()):
+    while True:
+        progressed = False
         for pid in (0, 1):
-            registers, i = states[pid]
-            blocked[pid] = False
-            program_list = program
-            while 0 <= i < len(program_list):
-                ins = program_list[i]
-                op = ins[0]
-                if op == "snd":
-                    queues[1 - pid].append(value(registers, ins[1]))
-                    if pid == 1:
-                        sent_by_one += 1
-                elif op == "set":
-                    registers[ins[1]] = value(registers, ins[2])
-                elif op == "add":
-                    registers[ins[1]] = value(registers, ins[1]) + value(registers, ins[2])
-                elif op == "mul":
-                    registers[ins[1]] = value(registers, ins[1]) * value(registers, ins[2])
-                elif op == "mod":
-                    registers[ins[1]] = value(registers, ins[1]) % value(registers, ins[2])
-                elif op == "rcv":
-                    if not queues[pid]:
-                        blocked[pid] = True
-                        break
-                    registers[ins[1]] = queues[pid].popleft()
-                elif op == "jgz":
-                    if value(registers, ins[1]) > 0:
-                        i += value(registers, ins[2])
-                        continue
-                i += 1
-            states[pid] = (registers, i)
+            reg = registers[pid]
+            i = ips[pid]
+            if not 0 <= i < len(program):
+                continue
+            ins = program[i]
+            op = ins[0]
+            if op == "rcv":
+                if not queues[pid]:
+                    continue
+                reg[ins[1]] = queues[pid].popleft()
+                ips[pid] = i + 1
+                progressed = True
+                continue
+            if op == "snd":
+                queues[1 - pid].append(value(reg, ins[1]))
+                if pid == 1:
+                    sent_by_one += 1
+                ips[pid] = i + 1
+            elif op == "set":
+                reg[ins[1]] = value(reg, ins[2])
+                ips[pid] = i + 1
+            elif op == "add":
+                reg[ins[1]] = value(reg, ins[1]) + value(reg, ins[2])
+                ips[pid] = i + 1
+            elif op == "mul":
+                reg[ins[1]] = value(reg, ins[1]) * value(reg, ins[2])
+                ips[pid] = i + 1
+            elif op == "mod":
+                reg[ins[1]] = value(reg, ins[1]) % value(reg, ins[2])
+                ips[pid] = i + 1
+            elif op == "jgz":
+                if value(reg, ins[1]) > 0:
+                    ips[pid] = i + value(reg, ins[2])
+                else:
+                    ips[pid] = i + 1
+            else:
+                ips[pid] = i + 1
+            progressed = True
+        if not progressed:
+            break
     return first, sent_by_one
 
 
