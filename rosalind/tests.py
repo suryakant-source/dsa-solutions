@@ -161,3 +161,42 @@ ATCGGTCGAA
 ATCGGTCGAGCGTGT
 """
     assert splc(fasta) == "MVYIADKQHVASREAYGHMFKVCA"
+
+
+def test_lexf():
+    from rosalind import lexf
+    out = lexf("A C G T", 2).splitlines()
+    assert len(out) == 16
+    assert out[0] == "AA" and out[-1] == "TT"
+
+
+def test_perm():
+    from rosalind import perm
+    lines = perm(3).splitlines()
+    assert lines[0] == "6"
+    assert lines[1] == "1 2 3" and lines[-1] == "3 2 1"
+
+
+def test_prob():
+    from rosalind import prob
+    out = prob("ACGATACAA", [0.129, 0.287, 0.423, 0.476, 0.641, 0.742, 0.783])
+    assert out == "-5.737 -5.217 -5.263 -5.360 -5.958 -6.628 -7.009"
+
+
+def test_sseq():
+    from rosalind import sseq
+    fasta = """>Rosalind_14
+ACGTACGTGACG
+>Rosalind_18
+GTA
+"""
+    indices = [int(x) for x in sseq(fasta).split()]
+    s_string = "ACGTACGTGACG"
+    # several index sets spell GTA in this string; check the one we return is valid
+    assert "".join(s_string[i - 1] for i in indices) == "GTA"
+    assert indices == sorted(indices)
+
+
+def test_tree():
+    from rosalind import tree
+    assert tree(10, [(1, 2), (2, 8), (4, 10), (5, 9), (6, 10), (7, 9)]) == 3

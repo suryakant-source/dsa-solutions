@@ -237,3 +237,58 @@ def splc(fasta):
     for intron in sequences[1:]:
         dna_string = dna_string.replace(intron, "")
     return prot(rna(dna_string))
+
+
+# --- LEXF: enumerating k-mers lexicographically --------------------------
+
+def lexf(alphabet, n):
+    from itertools import product
+
+    letters = alphabet.split()
+    return "\n".join("".join(combo) for combo in product(letters, repeat=n))
+
+
+# --- PERM: enumerating gene orderings ------------------------------------
+
+def perm(n):
+    from itertools import permutations
+
+    orderings = list(permutations(range(1, n + 1)))
+    lines = [str(len(orderings))]
+    lines.extend(" ".join(str(x) for x in ordering) for ordering in orderings)
+    return "\n".join(lines)
+
+
+# --- PROB: introduction to random strings --------------------------------
+
+def prob(dna_string, gc_values):
+    import math
+
+    dna_string = dna_string.strip()
+    results = []
+    for value in gc_values:
+        log_probability = 0.0
+        for base in dna_string:
+            p = value / 2 if base in "GC" else (1 - value) / 2
+            log_probability += math.log10(p)
+        results.append("%.3f" % log_probability)
+    return " ".join(results)
+
+
+# --- SSEQ: finding a spliced motif ---------------------------------------
+
+def sseq(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    s, t = sequences[0], sequences[1]
+    positions = []
+    index = 0
+    for base in t:
+        index = s.index(base, index) + 1
+        positions.append(index)
+    return " ".join(str(p) for p in positions)
+
+
+# --- TREE: completing a tree ---------------------------------------------
+
+def tree(n, edges):
+    return n - 1 - len(edges)
