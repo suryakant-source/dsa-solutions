@@ -285,3 +285,86 @@ def test_insecure_sockets_session():
             writer.close()
             w2.close()
     run(scenario())
+
+
+def test_speed_daemon_ticket():
+    from servers import speed_daemon as sd
+
+    async def scenario():
+        server, port = await start(sd)
+        async with server:
+            dispatcher_r, dispatcher_w = await asyncio.open_connection("127.0.0.1", port)
+            dispatcher_w.write(struct.pack(">BB", 0x81, 1) + struct.pack(">H", 123))
+            await dispatcher_w.drain()
+            await asyncio.sleep(0.05)      # let the server register the dispatcher
+
+            camera_r, camera_w = await asyncio.open_connection("127.0.0.1", port)
+            camera_w.write(struct.pack(">BHHH", 0x80, 123, 0, 60))
+            await camera_w.drain()
+            second_r, second_w = await asyncio.open_connection("127.0.0.1", port)
+            second_w.write(struct.pack(">BHHH", 0x80, 123, 10, 60))
+            await second_w.drain()
+
+            plate = b"UN1X"
+            camera_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 1000))
+            await camera_w.drain()
+            await asyncio.sleep(0.05)      # the earlier observation must land first
+            second_w.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 1060))
+            await second_w.drain()
+
+            raw = await asyncio.wait_for(dispatcher_r.readexactly(1 + 1 + 4 + 2 + 2 + 4 + 2 + 4 + 2), 2)
+            assert raw[0] == 0x21
+            length = raw[1]
+            assert raw[2:2 + length] == plate
+            road, mile1, ts1, mile2, ts2, speed = struct.unpack(">HHIHIH", raw[2 + length:])
+            assert (road, mile1, ts1, mile2, ts2) == (123, 0, 1000, 10, 1060)
+            assert speed == 60000
+            camera_w.close()
+            second_w.close()
+            dispatcher_w.close()
+    run(scenario())
+
+
+def test_speed_daemon_limit_and_heartbeat():
+    from servers import speed_daemon as sd
+
+    async def scenario():
+        server, port = await start(sd)
+        async with server:
+            dispatcher_r, dispatcher_w = await asyncio.open_connection("127.0.0.1", port)
+            dispatcher_w.write(struct.pack(">BB", 0x81, 1) + struct.pack(">H", 1))
+            await dispatcher_w.drain()
+            await asyncio.sleep(0.05)      # let the server register the dispatcher
+
+            cameras = []
+            for mile in (0, 10, 20):
+                reader, writer = await asyncio.open_connection("127.0.0.1", port)
+                writer.write(struct.pack(">BHHH", 0x80, 1, mile, 60))
+                await writer.drain()
+                cameras.append((reader, writer))
+
+            plate = b"FAST"
+            # 10 miles in 600 seconds is exactly 60mph, the limit: no ticket.
+            for (reader, writer), timestamp in zip(cameras[:2], (0, 600)):
+                writer.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", timestamp))
+                await writer.drain()
+            with pytest.raises(asyncio.TimeoutError):
+                await asyncio.wait_for(dispatcher_r.read(1), 0.3)
+
+            # 10 miles in 300 seconds is 120mph: a ticket at 12000 hundredths.
+            writer = cameras[2][1]
+            writer.write(struct.pack(">BB", 0x20, len(plate)) + plate + struct.pack(">I", 900))
+            await writer.drain()
+            raw = await asyncio.wait_for(dispatcher_r.readexactly(1 + 1 + 4 + 2 + 2 + 4 + 2 + 4 + 2), 2)
+            road, mile1, ts1, mile2, ts2, speed = struct.unpack(">HHIHIH", raw[1 + 1 + 4:])
+            assert (mile1, ts1, mile2, ts2, speed) == (10, 600, 20, 900, 12000)
+
+            # heartbeat every decisecond
+            cameras[0][1].write(struct.pack(">BI", 0x40, 1))
+            await cameras[0][1].drain()
+            beat = await asyncio.wait_for(cameras[0][0].readexactly(5), 2)
+            assert beat[0] == 0x41
+            for _, w in cameras:
+                w.close()
+            dispatcher_w.close()
+    run(scenario())
