@@ -43,7 +43,8 @@ def play(grid, units, elf_power=3):
                 continue
             enemies = [u for u in units if u["hp"] > 0 and u["t"] != unit["t"]]
             if not enemies:
-                return rounds, sum(u["hp"] for u in units if u["hp"] > 0)
+                return (rounds, sum(u["hp"] for u in units if u["hp"] > 0),
+                        sum(1 for u in units if u["t"] == "E" and u["hp"] > 0))
 
             def weakest_adjacent():
                 best = None
@@ -83,19 +84,20 @@ def play(grid, units, elf_power=3):
         rounds += 1
         if (not any(u["t"] == "E" and u["hp"] > 0 for u in units)
                 or not any(u["t"] == "G" and u["hp"] > 0 for u in units)):
-            return rounds, sum(u["hp"] for u in units if u["hp"] > 0)
+            return (rounds, sum(u["hp"] for u in units if u["hp"] > 0),
+                    sum(1 for u in units if u["t"] == "E" and u["hp"] > 0))
 
 
 def solve(text):
     grid, units = parse(text)
-    rounds, hp = play(grid, units)
+    rounds, hp, _ = play(grid, units)
     part1 = rounds * hp
     elves = sum(1 for u in units if u["t"] == "E")
     power = 4
     while True:
         g, u = parse(text)
-        rounds, hp = play(g, u, power)
-        if sum(1 for unit in u if unit["t"] == "E" and unit["hp"] > 0) == elves:
+        rounds, hp, survivors = play(g, u, power)
+        if survivors == elves:
             return part1, rounds * hp
         power += 1
 
