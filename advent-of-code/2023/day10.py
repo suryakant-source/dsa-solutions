@@ -59,6 +59,41 @@ def distances(grid):
     return dist
 
 
+def part_two(grid):
+    rows, cols = len(grid), len(grid[0])
+    loop = distances(grid)
+    fine = [[0] * (3 * cols) for _ in range(3 * rows)]
+    for (r, c), _ in loop.items():
+        dirs = set()
+        if grid[r][c] == "S":
+            for nr, nc in neighbours(grid, r, c):
+                dirs.add((nr - r, nc - c))
+        else:
+            dirs = set(PIPES[grid[r][c]])
+        fr, fc = 3 * r + 1, 3 * c + 1
+        fine[fr][fc] = 1
+        for dr, dc in dirs:
+            fine[fr + dr][fc + dc] = 1
+    seen = [[False] * (3 * cols) for _ in range(3 * rows)]
+    stack = [(0, 0)]
+    seen[0][0] = True
+    while stack:
+        r, c = stack.pop()
+        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < 3 * rows and 0 <= nc < 3 * cols and not seen[nr][nc] and fine[nr][nc] == 0:
+                seen[nr][nc] = True
+                stack.append((nr, nc))
+    total = 0
+    for r in range(rows):
+        for c in range(cols):
+            if (r, c) in loop:
+                continue
+            if not seen[3 * r + 1][3 * c + 1]:
+                total += 1
+    return total
+
+
 def part_one(grid):
     return max(distances(grid).values())
 
@@ -68,6 +103,7 @@ def main():
     text = path.read_text() if path.exists() else sys.stdin.read()
     grid = parse(text)
     print("part 1:", part_one(grid))
+    print("part 2:", part_two(grid))
 
 
 if __name__ == "__main__":

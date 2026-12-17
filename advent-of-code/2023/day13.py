@@ -32,6 +32,34 @@ def score(pattern):
     return vertical
 
 
+def smudged_mirror(lines):
+    n = len(lines)
+    width = len(lines[0])
+    for i in range(1, n):
+        size = min(i, n - i)
+        diff = 0
+        for k in range(size):
+            a, b = lines[i - 1 - k], lines[i + k]
+            diff += sum(1 for x, y in zip(a, b) if x != y)
+            if diff > 1:
+                break
+        if diff == 1:
+            return i
+    return 0
+
+
+def score_two(pattern):
+    horizontal = smudged_mirror(pattern)
+    if horizontal:
+        return 100 * horizontal
+    columns = ["".join(row[c] for row in pattern) for c in range(len(pattern[0]))]
+    return smudged_mirror(columns)
+
+
+def part_two(patterns):
+    return sum(score_two(pattern) for pattern in patterns)
+
+
 def part_one(patterns):
     return sum(score(pattern) for pattern in patterns)
 
@@ -41,6 +69,7 @@ def main():
     text = path.read_text() if path.exists() else sys.stdin.read()
     patterns = parse(text)
     print("part 1:", part_one(patterns))
+    print("part 2:", part_two(patterns))
 
 
 if __name__ == "__main__":

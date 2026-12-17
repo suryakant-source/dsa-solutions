@@ -43,11 +43,16 @@ def part_one(grid, galaxies):
     return distances(galaxies, grid, 2)
 
 
+def part_two(grid, galaxies):
+    return distances(galaxies, grid, 1000000)
+
+
 def main():
     path = Path(__file__).with_name("input.txt")
     text = path.read_text() if path.exists() else sys.stdin.read()
     grid, galaxies = parse(text)
     print("part 1:", part_one(grid, galaxies))
+    print("part 2:", part_two(grid, galaxies))
 
 
 if __name__ == "__main__":

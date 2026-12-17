@@ -43,6 +43,15 @@ def count(pattern, groups):
     return walk(0, 0, 0)
 
 
+def part_two(rows):
+    total = 0
+    for pattern, groups in rows:
+        big_pattern = "?".join([pattern] * 5)
+        big_groups = groups * 5
+        total += count(big_pattern, big_groups)
+    return total
+
+
 def part_one(rows):
     return sum(count(pattern, groups) for pattern, groups in rows)
 
@@ -52,6 +61,7 @@ def main():
     text = path.read_text() if path.exists() else sys.stdin.read()
     rows = parse(text)
     print("part 1:", part_one(rows))
+    print("part 2:", part_two(rows))
 
 
 if __name__ == "__main__":
