@@ -230,3 +230,58 @@ def test_job_centre_waiting_get():
             writer.close()
             producer_w.close()
     run(scenario())
+
+
+def test_insecure_sockets_cipher_examples():
+    from servers import insecure_sockets as iss
+
+    # The two worked examples from the problem statement.
+    assert iss.Cipher(bytes.fromhex("02010100")).apply(b"hello").hex() == "9626b6b676"
+    assert iss.Cipher(bytes.fromhex("050500")).apply(b"hello").hex() == "6867707277"
+
+    cipher = iss.Cipher(bytes.fromhex("02010100"))
+    assert cipher.apply_inverse(cipher.apply(b"hello")) == b"hello"
+    for spec in ["00", "020000", "02ab02ab00", "010100", "02a0020b02ab00"]:
+        assert iss.Cipher(bytes.fromhex(spec)).is_noop(), spec
+    for spec in ["020100", "050500", "02010100"]:
+        assert not iss.Cipher(bytes.fromhex(spec)).is_noop(), spec
+
+
+def test_insecure_sockets_session():
+    from servers import insecure_sockets as iss
+
+    async def scenario():
+        server, port = await start(iss)
+        async with server:
+            reader, writer = await asyncio.open_connection("127.0.0.1", port)
+            spec = bytes.fromhex("027b050100")          # xor(123), addpos, reversebits
+            cipher = iss.Cipher(spec)
+            writer.write(spec)
+            await writer.drain()
+
+            async def ask(text):
+                encoded = cipher.apply(text + b"\n", ask.in_pos)
+                ask.in_pos += len(text) + 1
+                writer.write(encoded)
+                await writer.drain()
+                while True:
+                    chunk = await asyncio.wait_for(reader.read(4096), timeout=2)
+                    ask.raw += chunk
+                    decoded = cipher.apply_inverse(ask.raw, ask.out_pos)
+                    ask.out_pos += len(ask.raw)
+                    ask.raw = b""
+                    if b"\n" in decoded:
+                        return decoded.split(b"\n", 1)[0]
+
+            ask.in_pos, ask.out_pos, ask.raw = 0, 0, b""
+            assert await ask(b"4x dog,5x car") == b"5x car"
+            assert await ask(b"3x rat,2x cat") == b"3x rat"
+
+            # A no-op cipher spec must be dropped without a reply.
+            r2, w2 = await asyncio.open_connection("127.0.0.1", port)
+            w2.write(bytes.fromhex("020000"))
+            await w2.drain()
+            assert await asyncio.wait_for(r2.read(), timeout=2) == b""
+            writer.close()
+            w2.close()
+    run(scenario())
