@@ -184,3 +184,56 @@ def sign(n):
     lines = [str(len(orderings))]
     lines.extend(" ".join(str(x) for x in ordering) for ordering in orderings)
     return "\n".join(lines)
+
+
+# --- GRPH: overlap graphs ------------------------------------------------
+
+def grph(fasta):
+    records = parse_fasta(fasta)
+    names = list(records)
+    edges = []
+    for a in names:
+        for b in names:
+            if a == b:
+                continue
+            if records[a][-3:] == records[b][:3]:
+                edges.append("%s %s" % (a, b))
+    return "\n".join(edges)
+
+
+# --- LCSM: finding a shared motif ----------------------------------------
+
+def lcsm(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    shortest = min(sequences, key=len)
+    best = ""
+    for start in range(len(shortest)):
+        for end in range(start + len(best) + 1, len(shortest) + 1):
+            candidate = shortest[start:end]
+            if all(candidate in sequence for sequence in sequences):
+                if len(candidate) > len(best):
+                    best = candidate
+            else:
+                break
+    return best
+
+
+# --- LIA: independent alleles --------------------------------------------
+
+def lia(k, n):
+    """Probability of at least n AaBb offspring from AaBb x AaBb, 2**k children."""
+    from math import comb
+
+    children = 2 ** k
+    p = 0.25
+    return sum(comb(children, i) * p ** i * (1 - p) ** (children - i) for i in range(n, children + 1))
+
+
+# --- SPLC: RNA splicing --------------------------------------------------
+
+def splc(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    dna_string = sequences[0]
+    for intron in sequences[1:]:
+        dna_string = dna_string.replace(intron, "")
+    return prot(rna(dna_string))

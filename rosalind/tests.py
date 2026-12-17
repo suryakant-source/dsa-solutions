@@ -111,3 +111,53 @@ def test_sign():
         ("-1", "-2"), ("-1", "2"), ("1", "-2"), ("1", "2"),
         ("-2", "-1"), ("-2", "1"), ("2", "-1"), ("2", "1"),
     }
+
+
+def test_grph():
+    from rosalind import grph
+    fasta = """>Rosalind_0498
+AAATAAA
+>Rosalind_2391
+AAATTTT
+>Rosalind_2323
+TTTTCCC
+>Rosalind_0442
+AAATCCC
+>Rosalind_5013
+GGGTGGG
+"""
+    assert grph(fasta) == """Rosalind_0498 Rosalind_2391
+Rosalind_0498 Rosalind_0442
+Rosalind_2391 Rosalind_2323"""
+
+
+def test_lcsm():
+    from rosalind import lcsm
+    fasta = """>Rosalind_1
+GATTACA
+>Rosalind_2
+TAGACCA
+>Rosalind_3
+ATACA
+"""
+    motif = lcsm(fasta)
+    # "AC" and "TA" are both longest common substrings here; either is valid.
+    assert len(motif) == 2
+    assert all(motif in sequence for sequence in ("GATTACA", "TAGACCA", "ATACA"))
+
+
+def test_lia():
+    from rosalind import lia
+    assert round(lia(2, 1), 3) == 0.684
+
+
+def test_splc():
+    from rosalind import splc
+    fasta = """>Rosalind_10
+ATGGTCTACATAGCTGACAAACAGCACGTAGCAATCGGTCGAATCTCGAGAGGCATATGGTCACATGATCGGTCGAGCGTGTTTCAAAGTTTGCGCCTAG
+>Rosalind_12
+ATCGGTCGAA
+>Rosalind_15
+ATCGGTCGAGCGTGT
+"""
+    assert splc(fasta) == "MVYIADKQHVASREAYGHMFKVCA"

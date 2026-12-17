@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first fifteen problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first nineteen problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -30,3 +30,7 @@ example, not a graded submission.
 | REVP Locating Restriction Sites | `revp` | sample dataset and output |
 | CONS Consensus and Profile | `cons` | sample dataset and output |
 | SIGN Enumerating Oriented Gene Orderings | `sign` | sample dataset and output |
+| GRPH Overlap Graphs | `grph` | sample dataset and output |
+| LCSM Finding a Shared Motif | `lcsm` | sample dataset and output (any longest motif accepted) |
+| LIA Independent Alleles | `lia` | sample dataset and output (0.684) |
+| SPLC RNA Splicing | `splc` | sample dataset and output |
