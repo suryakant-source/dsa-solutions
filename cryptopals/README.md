@@ -31,8 +31,10 @@ verifier that only knows the MAC and the message length.
 | 5 | 33-40 | passing |
 | 6 | 41-46 | passing |
 | 6 | 47-48 (Bleichenbacher padding oracle) | **not done** |
+| 7 | 49, 50, 52 | passing |
+| 7 | 51 (compression side channel), 53-55, 56-64 | **not done** |
 
-Challenges 47 and 48 are not implemented. `cryptopals/set6.py` has the PKCS#1 v1.5
+Challenges 47, 48, 51 and 53-64 are not implemented. `cryptopals/set6.py` has the PKCS#1 v1.5
 oracle and encoder they need, but the interval search is unfinished and does not
 converge, so there is no test for them and nothing here claims they work.
 
