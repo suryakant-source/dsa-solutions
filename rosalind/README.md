@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first nineteen problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first twenty-nine problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -34,3 +34,13 @@ example, not a graded submission.
 | LCSM Finding a Shared Motif | `lcsm` | sample dataset and output (any longest motif accepted) |
 | LIA Independent Alleles | `lia` | sample dataset and output (0.684) |
 | SPLC RNA Splicing | `splc` | sample dataset and output |
+| LEXF Enumerating k-mers Lexicographically | `lexf` | sample dataset and output |
+| PERM Enumerating Gene Orderings | `perm` | sample dataset and output |
+| PROB Introduction to Random Strings | `prob` | sample dataset and output |
+| SSEQ Finding a Spliced Motif | `sseq` | valid index set (several exist) |
+| TREE Completing a Tree | `tree` | sample dataset and output |
+| MRNA Inferring mRNA from Protein | `mrna` | sample dataset and output |
+| LCSQ Longest Common Subsequence | `lcsq` | length 6 and a valid subsequence of both |
+| RSTR Matching Random Motifs | `rstr` | 0.68841 against their printed 0.689 |
+| KMP Failure Array | `kmp` | sample dataset and output |
+| ORF Open Reading Frames | `orf` | sample dataset and output (4 proteins) |

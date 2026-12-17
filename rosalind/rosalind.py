@@ -292,3 +292,93 @@ def sseq(fasta):
 
 def tree(n, edges):
     return n - 1 - len(edges)
+
+
+# --- MRNA: inferring mRNA from protein -----------------------------------
+
+def mrna(protein):
+    counts = {}
+    for codon, amino in CODON_TABLE.items():
+        counts[amino] = counts.get(amino, 0) + 1
+    total = 1
+    for amino in protein.strip():
+        total = total * counts[amino] % 1_000_000
+    return total * counts["*"] % 1_000_000
+
+
+# --- LCSQ: longest common subsequence ------------------------------------
+
+def lcsq(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    a, b = sequences[0], sequences[1]
+    table = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) - 1, -1, -1):
+        for j in range(len(b) - 1, -1, -1):
+            if a[i] == b[j]:
+                table[i][j] = table[i + 1][j + 1] + 1
+            else:
+                table[i][j] = max(table[i + 1][j], table[i][j + 1])
+    out = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] == b[j]:
+            out.append(a[i])
+            i += 1
+            j += 1
+        elif table[i + 1][j] >= table[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return "".join(out)
+
+
+# --- RSTR: matching random motifs ----------------------------------------
+
+def rstr(n, gc, motif):
+    probability = 1.0
+    for base in motif.strip():
+        probability *= gc / 2 if base in "GC" else (1 - gc) / 2
+    return 1 - (1 - probability) ** (n - len(motif) + 1)
+
+
+# --- KMP: failure array --------------------------------------------------
+
+def kmp(fasta):
+    sequence = list(parse_fasta(fasta).values())[0]
+    failure = [0] * len(sequence)
+    k = 0
+    for i in range(1, len(sequence)):
+        while k and sequence[i] != sequence[k]:
+            k = failure[k - 1]
+        if sequence[i] == sequence[k]:
+            k += 1
+        failure[i] = k
+    return " ".join(str(x) for x in failure)
+
+
+# --- ORF: open reading frames --------------------------------------------
+
+def _proteins_from_frame(sequence, frame):
+    proteins = set()
+    for start in range(frame, len(sequence) - 2, 3):
+        if sequence[start:start + 3] != "AUG":
+            continue
+        protein = []
+        for i in range(start, len(sequence) - 2, 3):
+            amino = CODON_TABLE.get(sequence[i:i + 3], "*")
+            if amino == "*":
+                if protein:
+                    proteins.add("".join(protein))
+                break
+            protein.append(amino)
+    return proteins
+
+
+def orf(fasta):
+    dna_string = list(parse_fasta(fasta).values())[0]
+    candidates = set()
+    for strand in (dna_string, revc(dna_string)):
+        rna_string = rna(strand)
+        for frame in range(3):
+            candidates |= _proteins_from_frame(rna_string, frame)
+    return "\n".join(sorted(candidates))

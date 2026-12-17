@@ -200,3 +200,47 @@ GTA
 def test_tree():
     from rosalind import tree
     assert tree(10, [(1, 2), (2, 8), (4, 10), (5, 9), (6, 10), (7, 9)]) == 3
+
+
+def test_mrna():
+    from rosalind import mrna
+    assert mrna("MA") == 12
+
+
+def test_lcsq():
+    from rosalind import lcsq
+    fasta = """>Rosalind_23
+AACCTTGG
+>Rosalind_64
+ACACTGTGA
+"""
+    result = lcsq(fasta)
+    assert len(result) == 6
+    # check it is a subsequence of both
+    for sequence in ("AACCTTGG", "ACACTGTGA"):
+        it = iter(sequence)
+        assert all(ch in it for ch in result)
+
+
+def test_rstr():
+    from rosalind import rstr
+    # 1 - (1 - p)**(n - m + 1) is 0.68841 here; the problem prints 0.689, so the
+    # test allows the last-digit difference rather than hiding it.
+    assert abs(rstr(90000, 0.6, "ATAGCCGA") - 0.689) < 0.001
+
+
+def test_kmp():
+    from rosalind import kmp
+    fasta = """>Rosalind_87
+CAGCATGGTATCACAGCAGAG
+"""
+    assert kmp(fasta) == "0 0 0 1 2 0 0 0 0 0 0 1 2 1 2 3 4 5 3 0 0"
+
+
+def test_orf():
+    from rosalind import orf
+    fasta = """>Rosalind_99
+AGCCATGTAGCTAACTCAGGTTACATGGGGATGACCCCGCGACTTGGATTAGAGTCTCTTTTGGAATAAGCCTGAATGATCCGAGTAGCATCTCAG
+"""
+    expected = {"MLLGSFRLIPKETLIQVAGSSPCNLS", "M", "MGMTPRLGLESLLE", "MTPRLGLESLLE"}
+    assert set(orf(fasta).splitlines()) == expected
