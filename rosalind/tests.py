@@ -244,3 +244,49 @@ AGCCATGTAGCTAACTCAGGTTACATGGGGATGACCCCGCGACTTGGATTAGAGTCTCTTTTGGAATAAGCCTGAATGAT
 """
     expected = {"MLLGSFRLIPKETLIQVAGSSPCNLS", "M", "MGMTPRLGLESLLE", "MTPRLGLESLLE"}
     assert set(orf(fasta).splitlines()) == expected
+
+
+def test_pdst():
+    from rosalind import pdst
+    fasta = """>Rosalind_9499
+TTTCCATTTA
+>Rosalind_0942
+GATTCATTTC
+>Rosalind_6568
+TTTCCATTTT
+>Rosalind_1833
+GTTCCATTTA
+"""
+    assert pdst(fasta).splitlines()[0] == "0.00000 0.40000 0.10000 0.10000"
+
+
+def test_lexv():
+    from rosalind import lexv
+    lines = lexv("D N A", 3).splitlines()
+    assert len(lines) == 39
+    assert lines[0] == "D" and lines[1] == "DD" and lines[-1] == "AAA"
+    assert "DNA" in lines
+
+
+def test_long():
+    from rosalind import long
+    fasta = """>Rosalind_56
+ATTAGACCTG
+>Rosalind_57
+CCTGCCGGAA
+>Rosalind_58
+AGACCTGCCG
+>Rosalind_59
+GCCGGAATAC
+"""
+    assert long(fasta) == "ATTAGACCTGCCGGAATAC"
+
+
+def test_edit():
+    from rosalind import edit
+    fasta = """>Rosalind_39
+PLEASANTLY
+>Rosalind_11
+MEANLY
+"""
+    assert edit(fasta) == 5

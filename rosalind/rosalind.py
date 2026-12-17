@@ -382,3 +382,79 @@ def orf(fasta):
         for frame in range(3):
             candidates |= _proteins_from_frame(rna_string, frame)
     return "\n".join(sorted(candidates))
+
+
+# --- PDST: creating a distance matrix ------------------------------------
+
+def pdst(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    rows = []
+    for a in sequences:
+        row = []
+        for b in sequences:
+            differences = sum(1 for x, y in zip(a, b) if x != y)
+            row.append("%.5f" % (differences / len(a)))
+        rows.append(" ".join(row))
+    return "\n".join(rows)
+
+
+# --- LEXV: ordering strings of varying length ----------------------------
+
+def lexv(alphabet, n):
+    """Every non-empty string of length at most n, in the given alphabet order."""
+    letters = alphabet.split()
+
+    def order(char):
+        return letters.index(char)
+
+    out = []
+
+    def build(prefix):
+        if len(prefix) == n:
+            return
+        for letter in letters:
+            out.append(prefix + letter)
+            build(prefix + letter)
+
+    build("")
+    out.sort(key=lambda word: [order(c) for c in word])
+    return "\n".join(out)
+
+
+# --- LONG: genome assembly as a shortest superstring --------------------
+
+def long(fasta):
+    fragments = list(parse_fasta(fasta).values())
+    assembled = fragments[0]
+    remaining = fragments[1:]
+    while remaining:
+        best = None
+        for fragment in remaining:
+            for overlap in range(min(len(assembled), len(fragment)), 0, -1):
+                if assembled.endswith(fragment[:overlap]):
+                    if best is None or overlap > best[0]:
+                        best = (overlap, fragment)
+                    break
+        if best is None:
+            break
+        assembled += best[1][best[0]:]
+        remaining.remove(best[1])
+    return assembled
+
+
+# --- EDIT: edit distance -------------------------------------------------
+
+def edit(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    a, b = sequences[0], sequences[1]
+    previous = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        current = [i]
+        for j, cb in enumerate(b, 1):
+            current.append(min(
+                previous[j] + 1,
+                current[j - 1] + 1,
+                previous[j - 1] + (ca != cb),
+            ))
+        previous = current
+    return previous[-1]

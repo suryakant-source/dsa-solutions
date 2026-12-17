@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first twenty-nine problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first thirty-three problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -44,3 +44,7 @@ example, not a graded submission.
 | RSTR Matching Random Motifs | `rstr` | 0.68841 against their printed 0.689 |
 | KMP Failure Array | `kmp` | sample dataset and output |
 | ORF Open Reading Frames | `orf` | sample dataset and output (4 proteins) |
+| PDST Creating a Distance Matrix | `pdst` | sample dataset and output |
+| LEXV Ordering Strings of Varying Length | `lexv` | sample dataset and output (39 strings) |
+| LONG Genome Assembly as Shortest Superstring | `long` | sample dataset and output |
+| EDIT Edit Distance | `edit` | sample dataset and output |
