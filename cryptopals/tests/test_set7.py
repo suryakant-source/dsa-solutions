@@ -45,3 +45,12 @@ def test_c52_multicollision():
     assert len(messages) == 16
     assert len(set(messages)) == 16
     assert {toy.digest(m) for m in messages} == {state}
+
+
+def test_c53_expandable_messages():
+    toy = set7.ToyHash()
+    messages, state = set7.c53_expandable_messages(toy, k=3)
+    assert len(messages) == 8
+    block_counts = {len(m) // 4 for m in messages}
+    assert block_counts == set(range(3, 11))        # every length 3..10 blocks once
+    assert {toy.digest(m) for m in messages} == {state}

@@ -1,0 +1,186 @@
+"""Rosalind solutions: the first ten problems of the archive, in order.
+
+Each function takes the sample dataset from the problem statement and returns
+the sample output, which is what the tests assert.
+"""
+
+CODON_TABLE = {
+    "UUU": "F", "UUC": "F", "UUA": "L", "UUG": "L",
+    "CUU": "L", "CUC": "L", "CUA": "L", "CUG": "L",
+    "AUU": "I", "AUC": "I", "AUA": "I", "AUG": "M",
+    "GUU": "V", "GUC": "V", "GUA": "V", "GUG": "V",
+    "UCU": "S", "UCC": "S", "UCA": "S", "UCG": "S",
+    "CCU": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "ACU": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "GCU": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "UAU": "Y", "UAC": "Y", "UAA": "*", "UAG": "*",
+    "CAU": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "AAU": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "GAU": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "UGU": "C", "UGC": "C", "UGA": "*", "UGG": "W",
+    "CGU": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "AGU": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GGU": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+}
+
+COMPLEMENT = str.maketrans("ACGT", "TGCA")
+
+
+def dna(s):
+    s = s.strip()
+    return "%d %d %d %d" % (s.count("A"), s.count("C"), s.count("G"), s.count("T"))
+
+
+def rna(t):
+    return t.strip().replace("T", "U")
+
+
+def revc(s):
+    return s.strip().translate(COMPLEMENT)[::-1]
+
+
+def fib(n, k):
+    a, b = 1, 1
+    for _ in range(n - 2):
+        a, b = b, b + k * a
+    return b
+
+
+def hamm(s, t):
+    s, t = s.strip(), t.strip()
+    return sum(1 for a, b in zip(s, t) if a != b)
+
+
+def parse_fasta(text):
+    records = {}
+    name = None
+    for line in text.strip().splitlines():
+        if line.startswith(">"):
+            name = line[1:].strip()
+            records[name] = []
+        elif name is not None:
+            records[name].append(line.strip())
+    return {k: "".join(v) for k, v in records.items()}
+
+
+def gc_content(sequence):
+    if not sequence:
+        return 0.0
+    return 100.0 * (sequence.count("G") + sequence.count("C")) / len(sequence)
+
+
+def gc(fasta):
+    best = None
+    for name, sequence in parse_fasta(fasta).items():
+        content = gc_content(sequence)
+        if best is None or content > best[1]:
+            best = (name, content)
+    return "%s\n%.6f" % best
+
+
+def prot(rna_string):
+    rna_string = rna_string.strip()
+    protein = []
+    for i in range(0, len(rna_string) - 2, 3):
+        amino = CODON_TABLE.get(rna_string[i:i + 3], "*")
+        if amino == "*":
+            break
+        protein.append(amino)
+    return "".join(protein)
+
+
+def subs(s, t):
+    s, t = s.strip(), t.strip()
+    positions = []
+    start = s.find(t)
+    while start != -1:
+        positions.append(start + 1)
+        start = s.find(t, start + 1)
+    return " ".join(str(p) for p in positions)
+
+
+def iprb(k, m, n):
+    """Probability that two random individuals produce a dominant phenotype."""
+    total = k + m + n
+    pairs = total * (total - 1)
+    # heterozygote x recessive gives a recessive phenotype half the time, so the
+    # unordered pair counts carry a factor of 2 for that combination.
+    recessive = m * (m - 1) * 0.25 + 2 * m * n * 0.5 + n * (n - 1) * 1.0
+    return 1 - recessive / pairs
+
+
+def iev(a, b, c, d, e, f):
+    """Expected number of dominant-phenotype offspring, two per couple."""
+    return 2 * (a * 1.0 + b * 1.0 + c * 1.0 + d * 0.75 + e * 0.5 + f * 0.0)
+
+
+# --- PRTM: calculating protein mass --------------------------------------
+
+MONOISOTOPIC = {
+    "A": 71.03711, "C": 103.00919, "D": 115.02694, "E": 129.04259,
+    "F": 147.06841, "G": 57.02146, "H": 137.05891, "I": 113.08406,
+    "K": 128.09496, "L": 113.08406, "M": 131.04049, "N": 114.04293,
+    "P": 97.05276, "Q": 128.05858, "R": 156.10111, "S": 87.03203,
+    "T": 101.04768, "V": 99.06841, "W": 186.07931, "Y": 163.06333,
+}
+
+
+def prtm(protein):
+    return sum(MONOISOTOPIC[aa] for aa in protein.strip())
+
+
+# --- FIBD: mortal Fibonacci rabbits --------------------------------------
+
+def fibd(n, m):
+    """Pairs alive at generation n when each pair lives m months."""
+    ages = [0] * m
+    ages[0] = 1
+    for _ in range(n - 1):
+        newborns = sum(ages[1:])
+        ages = [newborns] + ages[:-1]
+    return sum(ages)
+
+
+# --- REVP: locating restriction sites ------------------------------------
+
+def revp(fasta):
+    sequence = list(parse_fasta(fasta).values())[0]
+    out = []
+    for start in range(len(sequence)):
+        for length in range(4, 13):
+            chunk = sequence[start:start + length]
+            if len(chunk) == length and chunk == revc(chunk):
+                out.append("%d %d" % (start + 1, length))
+    return "\n".join(out)
+
+
+# --- CONS: consensus and profile -----------------------------------------
+
+def cons(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    width = len(sequences[0])
+    profile = {base: [0] * width for base in "ACGT"}
+    for sequence in sequences:
+        for i, base in enumerate(sequence):
+            profile[base][i] += 1
+    consensus = "".join(
+        max("ACGT", key=lambda base: profile[base][i]) for i in range(width)
+    )
+    lines = [consensus]
+    for base in "ACGT":
+        lines.append("%s: %s" % (base, " ".join(str(n) for n in profile[base])))
+    return "\n".join(lines)
+
+
+# --- SIGN: enumerating oriented gene orderings ---------------------------
+
+def sign(n):
+    from itertools import permutations, product
+
+    orderings = []
+    for perm in permutations(range(1, n + 1)):
+        for signs in product((1, -1), repeat=n):
+            orderings.append([signed * sign_ for signed, sign_ in zip(perm, signs)])
+    lines = [str(len(orderings))]
+    lines.extend(" ".join(str(x) for x in ordering) for ordering in orderings)
+    return "\n".join(lines)

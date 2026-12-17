@@ -115,3 +115,50 @@ def c52_multicollision(hash_function, pairs=4):
         block_a, block_b, state = find_collision(hash_function, state)
         messages = [m + block_a for m in messages] + [m + block_b for m in messages]
     return messages, state
+
+
+# --- 53: Kelsey and Schneier's expandable messages -----------------------
+
+def _chain_state(hash_function, state, blocks):
+    for block in blocks:
+        state = hash_function.compress(state, block)
+    return state
+
+
+def find_expandable_pair(hash_function, state, length, block_size=4, attempts=1 << 20):
+    """Find a one-block message and a `length`-block message with the same hash.
+
+    The short message is a single block; the long one is a chain of `length`
+    blocks that lands on the same state. With a small state this is brute force.
+    """
+    short = os.urandom(block_size)
+    target = hash_function.compress(state, short)
+    for _ in range(attempts):
+        chain = [os.urandom(block_size) for _ in range(length)]
+        if _chain_state(hash_function, state, chain) == target:
+            return short, chain
+    raise RuntimeError("no expandable pair found")
+
+
+def c53_expandable_messages(hash_function, k=3, block_size=4):
+    """2**k messages, of every length from k to k + 2**k - 1, with one hash.
+
+    Each step finds a pair (one block, 2**i + 1 blocks) that collides from the
+    current state, so choosing short or long at each step walks the same hash
+    through a different number of blocks, and the eight combinations cover every
+    length from k to k + 2**k - 1.
+    """
+    state = hash_function.iv
+    pairs = []
+    for i in range(k):
+        short, long = find_expandable_pair(hash_function, state, (1 << i) + 1, block_size)
+        pairs.append((short, long))
+        state = hash_function.compress(state, short)
+
+    messages = []
+    for mask in range(1 << k):
+        message = b""
+        for i, (short, long) in enumerate(pairs):
+            message += b"".join(long) if mask & (1 << i) else short
+        messages.append(message)
+    return messages, state

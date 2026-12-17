@@ -1,0 +1,113 @@
+"""Sample dataset / sample output pairs taken from each Rosalind problem page."""
+
+from rosalind import dna, rna, revc, fib, hamm, gc, prot, subs, iprb, iev
+
+
+def test_dna():
+    assert dna("AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC") == "20 12 17 21"
+
+
+def test_rna():
+    assert rna("GATGGAACTTGACTACGTAAATT") == "GAUGGAACUUGACUACGUAAAUU"
+
+
+def test_revc():
+    assert revc("AAAACCCGGT") == "ACCGGGTTTT"
+
+
+def test_fib():
+    assert fib(5, 3) == 19
+
+
+def test_hamm():
+    assert hamm("GAGCCTACTAACGGGAT", "CATCGTAATGACGGCCT") == 7
+
+
+def test_gc():
+    fasta = """>Rosalind_6404
+CCTGCGGAAGATCGGCACTAGAATAGCCAGAACCGTTTCTCTGAGGCTTCCGGCCTTCCC
+TCCCACTAATAATTCTGAGG
+>Rosalind_5959
+CCATCGGTAGCGCATCCTTAGTCCAATTAAGTCCCTATCCAGGCGCTCCGCCGAAGGTCT
+ATATCCATTTGTCAGCAGACACGC
+>Rosalind_0808
+CCACCCTCGTGGTATGGCTAGGCATTCAGGAACCGGAGAACGCTTCAGACCAGCCCGGAC
+TGGGAACCTGCGGGCAGTAGGTGGAAT
+"""
+    assert gc(fasta) == "Rosalind_0808\n60.919540"
+
+
+def test_prot():
+    assert prot("AUGGCCAUGGCGCCCAGAACUGAGAUCAAUAGUACCCGUAUUAACGGGUGA") == "MAMAPRTEINSTRING"
+
+
+def test_subs():
+    assert subs("GATATATGCATATACTT", "ATAT") == "2 4 10"
+
+
+def test_iprb():
+    assert abs(iprb(2, 2, 2) - 0.78333) < 1e-5
+
+
+def test_iev():
+    assert iev(1, 0, 0, 1, 0, 1) == 3.5
+
+
+def test_prtm():
+    from rosalind import prtm
+    assert round(prtm("SKADYEK"), 3) == 821.392
+
+
+def test_fibd():
+    from rosalind import fibd
+    assert fibd(6, 3) == 4
+
+
+def test_revp():
+    from rosalind import revp
+    fasta = """>Rosalind_24
+TCAATGCATGCGGGTCTATATGCAT
+"""
+    assert revp(fasta) == """4 6
+5 4
+6 6
+7 4
+17 4
+18 4
+20 6
+21 4"""
+
+
+def test_cons():
+    from rosalind import cons
+    fasta = """>Rosalind_1
+ATCCAGCT
+>Rosalind_2
+GGGCAACT
+>Rosalind_3
+ATGGATCT
+>Rosalind_4
+AAGCAACC
+>Rosalind_5
+TTGGAACT
+>Rosalind_6
+ATGCCATT
+>Rosalind_7
+ATGGCACT
+"""
+    assert cons(fasta) == """ATGCAACT
+A: 5 1 0 0 5 5 0 0
+C: 0 0 1 4 2 0 6 1
+G: 1 1 6 3 0 1 0 0
+T: 1 5 0 0 0 1 1 6"""
+
+
+def test_sign():
+    from rosalind import sign
+    lines = sign(2).splitlines()
+    assert lines[0] == "8"
+    assert len(lines) == 9
+    assert set(tuple(l.split()) for l in lines[1:]) == {
+        ("-1", "-2"), ("-1", "2"), ("1", "-2"), ("1", "2"),
+        ("-2", "-1"), ("-2", "1"), ("2", "-1"), ("2", "1"),
+    }

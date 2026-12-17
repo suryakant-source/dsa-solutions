@@ -1,0 +1,32 @@
+# Rosalind
+
+Solutions to the first fifteen problems of the [Rosalind](https://rosalind.info/)
+bioinformatics archive, in the archive's own order, in plain Python.
+
+```
+python3 -m pytest tests.py -q
+```
+
+**These are local implementations.** Rosalind's class submission needs an
+account, and nothing here has been submitted to the site or posted as a public
+answer. Each test asserts the *sample output* the problem statement itself
+prints for its sample dataset, so what is verified is the problem's own worked
+example, not a graded submission.
+
+| Problem | Function | Verified against |
+| :-- | :-- | :-- |
+| DNA Counting DNA Nucleotides | `dna` | sample dataset and output from the problem page |
+| RNA Transcribing DNA into RNA | `rna` | sample dataset and output |
+| REVC Complementing a Strand of DNA | `revc` | sample dataset and output |
+| FIB Rabbits and Recurrence Relations | `fib` | sample dataset and output |
+| HAMM Counting Point Mutations | `hamm` | sample dataset and output |
+| GC Computing GC Content | `gc` | sample dataset and output |
+| PROT Translating RNA into Protein | `prot` | sample dataset and output |
+| SUBS Finding a Motif in DNA | `subs` | sample dataset and output |
+| IPRB Mendel's First Law | `iprb` | sample dataset and output |
+| IEV Calculating Expected Offspring | `iev` | sample dataset and output |
+| PRTM Calculating Protein Mass | `prtm` | sample dataset and output (821.392) |
+| FIBD Mortal Fibonacci Rabbits | `fibd` | sample dataset and output |
+| REVP Locating Restriction Sites | `revp` | sample dataset and output |
+| CONS Consensus and Profile | `cons` | sample dataset and output |
+| SIGN Enumerating Oriented Gene Orderings | `sign` | sample dataset and output |
