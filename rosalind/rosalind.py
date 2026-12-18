@@ -677,3 +677,24 @@ def aspc(n, m, modulus=1000000):
     from math import comb
 
     return sum(comb(n, k) for k in range(m, n + 1)) % modulus
+
+
+def sset(n, modulus=1000000):
+    """Number of subsets of an n-element set, modulo one million."""
+    return pow(2, n, modulus)
+
+
+def kmer(fasta, size=4):
+    """Counts of every k-mer, in lexicographic order over A, C, G, T."""
+    from itertools import product
+
+    sequences = parse_fasta(fasta)
+    sequence = "".join(sequences.values()).strip()
+    counts = {}
+    for start in range(len(sequence) - size + 1):
+        kmer_ = sequence[start:start + size]
+        counts[kmer_] = counts.get(kmer_, 0) + 1
+    return " ".join(
+        str(counts.get("".join(chars), 0))
+        for chars in product("ACGT", repeat=size)
+    )

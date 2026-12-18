@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first forty-two problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first forty-four problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -57,3 +57,5 @@ example, not a graded submission.
 | CORR Error Correction in Reads | `corr` | the sample's three corrections (order not fixed) |
 | NWCK Distances in Trees | `nwck` | sample dataset and output (1 and 2) |
 | ASPC Introduction to Alternative Splicing | `aspc` | sample dataset and output (42) |
+| SSET Counting Subsets | `sset` | sample dataset and output (8) |
+| KMER k-Mer Composition | `kmer` | sample dataset and output (all 256 4-mer counts) |
