@@ -290,3 +290,47 @@ PLEASANTLY
 MEANLY
 """
     assert edit(fasta) == 5
+
+
+def test_pmch():
+    from rosalind import pmch
+    fasta = """>Rosalind_23
+AGCUAGUCAU
+"""
+    assert pmch(fasta) == 12
+
+
+def test_mmch():
+    from rosalind import mmch
+    fasta = """>Rosalind_92
+AUGCUUC
+"""
+    assert mmch(fasta) == 6
+
+
+def test_cat():
+    from rosalind import cat
+    fasta = """>Rosalind_57
+AUAU
+"""
+    assert cat(fasta) == 2
+
+
+def test_motz():
+    from rosalind import motz
+    fasta = """>Rosalind_57
+AUAU
+"""
+    assert motz(fasta) == 7
+
+
+def test_tran():
+    from rosalind import tran
+    fasta = """>Rosalind_0209
+GCAACGCACAACGAAAACCCTTAGGGACTGGATTATTTCGTGATCGTTGTAGTTATTGGA
+AGTACGGGCATCAACCCAGTT
+>Rosalind_2200
+TTATCTGACAAAGAAAGCCGTCAACGGCTGGATAATTTCGCGATCGTGCTGGTTACTGGC
+GGTACGAGTGTTCCTTTGGGT
+"""
+    assert tran(fasta) == "1.21428571429"

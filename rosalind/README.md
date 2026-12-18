@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first thirty-three problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first thirty-eight problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -48,3 +48,8 @@ example, not a graded submission.
 | LEXV Ordering Strings of Varying Length | `lexv` | sample dataset and output (39 strings) |
 | LONG Genome Assembly as Shortest Superstring | `long` | sample dataset and output |
 | EDIT Edit Distance | `edit` | sample dataset and output |
+| PMCH Perfect Matchings and RNA Secondary Structures | `pmch` | sample dataset and output (12) |
+| MMCH Maximum Matchings and RNA Secondary Structures | `mmch` | sample dataset and output (6) |
+| CAT Catalan Numbers and RNA Secondary Structures | `cat` | sample dataset and output (2) |
+| MOTZ Motzkin Numbers and RNA Secondary Structures | `motz` | sample dataset and output (7) |
+| TRAN Transitions and Transversions | `tran` | sample dataset and output (1.21428571429) |

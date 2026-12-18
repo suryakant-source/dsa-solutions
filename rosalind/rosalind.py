@@ -458,3 +458,93 @@ def edit(fasta):
             ))
         previous = current
     return previous[-1]
+
+
+def _rna_sequence(fasta):
+    sequences = list(parse_fasta(fasta).values())
+    return sequences[0].strip().replace("T", "U")
+
+
+def pmch(fasta):
+    """Perfect matchings: (count of A)! * (count of C)! when A==U and C==G."""
+    from math import factorial
+
+    sequence = _rna_sequence(fasta)
+    return factorial(sequence.count("A")) * factorial(sequence.count("C"))
+
+
+def mmch(fasta):
+    """Maximum matchings: choose which of the larger set to leave out, then pair."""
+    from math import comb, factorial
+
+    sequence = _rna_sequence(fasta)
+    total = 1
+    for left, right in (("A", "U"), ("C", "G")):
+        small, large = sorted((sequence.count(left), sequence.count(right)))
+        total *= comb(large, small) * factorial(small)
+    return total
+
+
+def _pair(a, b):
+    return (a, b) in {("A", "U"), ("U", "A"), ("C", "G"), ("G", "C")}
+
+
+def cat(fasta, modulus=1000000):
+    """Noncrossing perfect matchings, counted by dynamic programming."""
+    sequence = _rna_sequence(fasta)
+    n = len(sequence)
+    if n % 2:
+        return 0
+    table = [[0] * n for _ in range(n)]
+
+    def count(start, end):
+        if start > end:
+            return 1
+        if table[start][end]:
+            return table[start][end]
+        total = 0
+        for partner in range(start + 1, end + 1, 2):
+            if _pair(sequence[start], sequence[partner]):
+                total += count(start + 1, partner - 1) * count(partner + 1, end)
+        table[start][end] = total % modulus
+        return table[start][end]
+
+    return count(0, n - 1) % modulus
+
+
+def motz(fasta, modulus=1000000):
+    """Noncrossing matchings of any size: a nucleotide may stay unpaired."""
+    sequence = _rna_sequence(fasta)
+    n = len(sequence)
+    table = [[None] * n for _ in range(n)]
+
+    def count(start, end):
+        if start >= end:
+            return 1
+        if table[start][end] is not None:
+            return table[start][end]
+        total = count(start + 1, end)
+        for partner in range(start + 1, end + 1):
+            if _pair(sequence[start], sequence[partner]):
+                total += count(start + 1, partner - 1) * count(partner + 1, end)
+        table[start][end] = total % modulus
+        return table[start][end]
+
+    return count(0, n - 1) % modulus
+
+
+def tran(fasta, places=11):
+    """Transitions over transversions, as the sample output prints it."""
+    sequences = list(parse_fasta(fasta).values())
+    first, second = sequences[0].strip(), sequences[1].strip()
+    transitions = transversions = 0
+    for a, b in zip(first, second):
+        if a == b:
+            continue
+        if {a, b} in ({"A", "G"}, {"C", "T"}):
+            transitions += 1
+        else:
+            transversions += 1
+    if transversions == 0:
+        return "0" if transitions == 0 else "inf"
+    return f"{transitions / transversions:.{places}f}"
