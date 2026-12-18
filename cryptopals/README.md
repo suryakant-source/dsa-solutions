@@ -50,6 +50,12 @@ printable ASCII; the test uses a 2**12 window so the suite stays quick, and the
 function takes the full 2**16 space. Challenges 55-64 (MD4 collisions, RC4 and
 MT19937 biases) are not implemented.
 
+**57 is not implemented, on purpose.** Recovering a many-time RC4 pad needs the
+full table of per-position biases and millions of samples. I measured what this
+machine can do: with 20,000 random keys only the second byte shows the clear
+zero-bias, and a ciphertext-only recovery from 4,000 ciphertexts got 1 of 17
+bytes back. That is a measurement, not an attack, so the code is not here.
+
 **Flaky by nature:** challenges 31 and 32 are timing attacks and read wall-clock
 time. On a loaded machine `test_c31_timing_attack` occasionally fails to recover
 the byte it is looking for. That is the attack's environment sensitivity, not a
