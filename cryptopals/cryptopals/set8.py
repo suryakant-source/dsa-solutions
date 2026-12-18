@@ -68,3 +68,63 @@ def c54_seed_from_known_plaintext(plaintext, ciphertext):
         if mt_stream_keystream(seed, len(target)) == target:
             return seed
     raise ValueError("no seed in the searched space reproduces the keystream")
+
+
+def rc4_keystream(key, length):
+    """RC4 keystream bytes; the KSA and PRGA exactly as the cipher defines them."""
+    state = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + state[i] + key[i % len(key)]) % 256
+        state[i], state[j] = state[j], state[i]
+
+    out = bytearray()
+    i = j = 0
+    for _ in range(length):
+        i = (i + 1) % 256
+        j = (j + state[i]) % 256
+        state[i], state[j] = state[j], state[i]
+        out.append(state[(state[i] + state[j]) % 256])
+    return bytes(out)
+
+
+def rc4(key, data):
+    return bytes(a ^ b for a, b in zip(data, rc4_keystream(key, len(data))))
+
+
+def c56_keystream_byte_counts(samples=8192, position=1, seed=0, key_length=16):
+    """Tally keystream byte values at one position over many random keys.
+
+    The published bias is on the second keystream byte: 0x00 shows up about
+    twice as often as uniform there, while the first byte is unbiased.  The raw
+    tally is returned so a test asserts the bias instead of trusting a constant.
+    """
+    import random
+
+    rng = random.Random(seed)
+    counts = [0] * 256
+    for _ in range(samples):
+        key = bytes(rng.randrange(256) for _ in range(key_length))
+        counts[rc4_keystream(key, position + 1)[position]] += 1
+    return counts
+
+
+def c56_recover_byte(ciphertexts, position=1):
+    """Recover the plaintext byte at `position` shared by many RC4 encryptions.
+
+    Each ciphertext uses a different key on the same plaintext, so the most
+    common ciphertext byte at that position is the plaintext byte XOR 0x00,
+    the biased keystream value.
+    """
+    if not ciphertexts:
+        raise ValueError("need ciphertexts")
+    counts = {}
+    for message in ciphertexts:
+        if len(message) <= position:
+            continue
+        byte = message[position]
+        counts[byte] = counts.get(byte, 0) + 1
+    if not counts:
+        raise ValueError("no ciphertext reaches that position")
+    best = max(counts.items(), key=lambda item: item[1])
+    return best[0], best[1] / len(ciphertexts)

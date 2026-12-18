@@ -33,14 +33,18 @@ verifier that only knows the MAC and the message length.
 | 6 | 47-48 (Bleichenbacher padding oracle) | **not done** |
 | 7 | 49, 50, 52 | passing |
 | 7 | 51 (compression side channel) | **not done** |
-| 8 | 54 (MT19937 16-bit seed, ciphertext only) | passing |
-| 8 | 55-64 | **not done** |
+| 8 | 54 (MT19937 16-bit seed, ciphertext only), 56 (RC4 second-byte bias) | passing |
+| 8 | 55, 57-64 | **not done** |
 
-Challenges 47, 48, 51 and 55-64 are not implemented. `cryptopals/set6.py` has the PKCS#1 v1.5
+Challenges 47, 48, 51 and 55, 57-64 are not implemented. `cryptopals/set6.py` has the PKCS#1 v1.5
 oracle and encoder they need, but the interval search is unfinished and does not
 converge, so there is no test for them and nothing here claims they work.
 
-**54** is the only Set 8 challenge here. The seed is 16 bits, so the attack is a
+**54 and 56** are the Set 8 work here. 56 implements RC4 and shows the published
+bias: the first keystream byte is uniform, the second leans toward 0x00 at about
+twice the uniform rate, which recovers a shared plaintext byte from many
+encryptions under different keys. The bias is small, so the recovery needs
+thousands of ciphertexts; the test uses 8000 and says why. The seed is 16 bits, so the attack is a
 brute force over the seed space, filtered by whether the decrypted bytes are
 printable ASCII; the test uses a 2**12 window so the suite stays quick, and the
 function takes the full 2**16 space. Challenges 55-64 (MD4 collisions, RC4 and
