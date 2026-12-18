@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first thirty-eight problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first forty-one problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -53,3 +53,6 @@ example, not a graded submission.
 | CAT Catalan Numbers and RNA Secondary Structures | `cat` | sample dataset and output (2) |
 | MOTZ Motzkin Numbers and RNA Secondary Structures | `motz` | sample dataset and output (7) |
 | TRAN Transitions and Transversions | `tran` | sample dataset and output (1.21428571429) |
+| LGIS Longest Increasing Subsequence | `lgis` | sample dataset and output (several valid answers) |
+| CORR Error Correction in Reads | `corr` | the sample's three corrections (order not fixed) |
+| NWCK Distances in Trees | `nwck` | sample dataset and output (1 and 2) |

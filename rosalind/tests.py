@@ -334,3 +334,49 @@ TTATCTGACAAAGAAAGCCGTCAACGGCTGGATAATTTCGCGATCGTGCTGGTTACTGGC
 GGTACGAGTGTTCCTTTGGGT
 """
     assert tran(fasta) == "1.21428571429"
+
+
+def test_lgis():
+    from rosalind import lgis
+    increasing, decreasing = lgis([5, 1, 4, 2, 3])
+    assert increasing.split() == ["1", "2", "3"]
+    values = [int(value) for value in decreasing.split()]
+    assert len(values) == 3
+    assert all(a > b for a, b in zip(values, values[1:]))
+    assert values[0] == 5
+
+
+def test_corr():
+    from rosalind import corr
+    fasta = """>Rosalind_52
+TCATC
+>Rosalind_44
+TTCAT
+>Rosalind_68
+TCATC
+>Rosalind_28
+TGAAA
+>Rosalind_95
+GAGGA
+>Rosalind_66
+TTTCA
+>Rosalind_33
+ATCAA
+>Rosalind_21
+TTGAT
+>Rosalind_18
+TTTCC
+"""
+    # Same three corrections as the sample output; the problem does not fix an
+    # order and the sample prints them in a different one, so compare as a set.
+    assert set(corr(fasta).splitlines()) == {
+        "TTCAT->TTGAT",
+        "GAGGA->GATGA",
+        "TTTCC->TTTCA",
+    }
+
+
+def test_nwck():
+    from rosalind import nwck
+    text = "(cat)dog;\ndog cat\n(dog,cat);\ndog cat"
+    assert nwck(text) == "1\n2"

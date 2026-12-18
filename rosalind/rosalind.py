@@ -548,3 +548,125 @@ def tran(fasta, places=11):
     if transversions == 0:
         return "0" if transitions == 0 else "inf"
     return f"{transitions / transversions:.{places}f}"
+
+
+def lgis(numbers):
+    """Longest increasing subsequence, then longest decreasing one.
+
+    Both directions can have several valid answers for a general input; the DP
+    below returns one of them, which is what the archive accepts.
+    """
+    from bisect import bisect_left
+
+    def longest(sequence, increasing):
+        tails = []
+        tail_index = []
+        previous = [None] * len(sequence)
+        for index, value in enumerate(sequence):
+            probe = value if increasing else -value
+            position = bisect_left(tails, probe)
+            if position == len(tails):
+                tails.append(probe)
+                tail_index.append(index)
+            else:
+                tails[position] = probe
+                tail_index[position] = index
+            previous[index] = tail_index[position - 1] if position > 0 else None
+
+        result = []
+        cursor = tail_index[-1] if tail_index else None
+        while cursor is not None:
+            result.append(sequence[cursor])
+            cursor = previous[cursor]
+        return list(reversed(result))
+
+    return " ".join(map(str, longest(numbers, True))), " ".join(
+        map(str, longest(numbers, False))
+    )
+
+
+def _reverse_complement(sequence):
+    table = str.maketrans("ACGT", "TGCA")
+    return sequence.translate(table)[::-1]
+
+
+def corr(fasta):
+    """Correct the reads that differ by one nucleotide from a correct read."""
+    reads = list(parse_fasta(fasta).values())
+    counts = {}
+    for read in reads:
+        counts[read] = counts.get(read, 0) + 1
+
+    # A read and its reverse complement are both correct when the pair turns up
+    # at least twice in total; a pair seen only once is where the error sits.
+    correct = set()
+    for read in counts:
+        partner = _reverse_complement(read)
+        if counts.get(read, 0) + counts.get(partner, 0) >= 2:
+            # Both members of the pair are correct, even if one of them only
+            # exists as the reverse complement of a read in the dataset.
+            correct.add(read)
+            correct.add(partner)
+
+    corrections = []
+    for read in counts:
+        if read in correct:
+            continue
+        for candidate in correct:
+            if len(candidate) != len(read):
+                continue
+            differences = sum(a != b for a, b in zip(read, candidate))
+            if differences == 1:
+                corrections.append(f"{read}->{candidate}")
+                break
+    return "\n".join(sorted(corrections))
+
+
+def nwck(text):
+    """Distances between pairs of nodes in a Newick tree."""
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+
+    def parse(tree, position, adjacency):
+        children = []
+        if tree[position] == "(":
+            position += 1
+            while True:
+                child, position = parse(tree, position, adjacency)
+                children.append(child)
+                if position < len(tree) and tree[position] == ",":
+                    position += 1
+                    continue
+                break
+            position += 1  # step over ")"
+
+        start = position
+        while position < len(tree) and tree[position] not in "(),;":
+            position += 1
+        name = tree[start:position].strip()
+
+        adjacency.setdefault(name, set())
+        for child in children:
+            adjacency[name].add(child)
+            adjacency[child].add(name)
+        return name, position
+
+    answers = []
+    index = 0
+    while index < len(lines):
+        tree = lines[index].rstrip(";")
+        start, end = lines[index + 1].split()
+        index += 2
+
+        adjacency = {}
+        parse(tree, 0, adjacency)
+
+        distances = {start: 0}
+        queue = [start]
+        while queue:
+            current = queue.pop(0)
+            for neighbour in adjacency.get(current, ()):
+                if neighbour not in distances:
+                    distances[neighbour] = distances[current] + 1
+                    queue.append(neighbour)
+        answers.append(str(distances.get(end, -1)))
+    return "\n".join(answers)
