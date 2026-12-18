@@ -1,6 +1,6 @@
 # Rosalind
 
-Solutions to the first forty-one problems of the [Rosalind](https://rosalind.info/)
+Solutions to the first forty-two problems of the [Rosalind](https://rosalind.info/)
 bioinformatics archive, in the archive's own order, in plain Python.
 
 ```
@@ -56,3 +56,4 @@ example, not a graded submission.
 | LGIS Longest Increasing Subsequence | `lgis` | sample dataset and output (several valid answers) |
 | CORR Error Correction in Reads | `corr` | the sample's three corrections (order not fixed) |
 | NWCK Distances in Trees | `nwck` | sample dataset and output (1 and 2) |
+| ASPC Introduction to Alternative Splicing | `aspc` | sample dataset and output (42) |

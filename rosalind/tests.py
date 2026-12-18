@@ -380,3 +380,8 @@ def test_nwck():
     from rosalind import nwck
     text = "(cat)dog;\ndog cat\n(dog,cat);\ndog cat"
     assert nwck(text) == "1\n2"
+
+
+def test_aspc():
+    from rosalind import aspc
+    assert aspc(6, 3) == 42

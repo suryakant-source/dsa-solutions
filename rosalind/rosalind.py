@@ -670,3 +670,10 @@ def nwck(text):
                     queue.append(neighbour)
         answers.append(str(distances.get(end, -1)))
     return "\n".join(answers)
+
+
+def aspc(n, m, modulus=1000000):
+    """Number of subsets of an n-element set with at least m elements."""
+    from math import comb
+
+    return sum(comb(n, k) for k in range(m, n + 1)) % modulus
