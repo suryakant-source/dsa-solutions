@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-137 Python source files: 117 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+148 Python source files: 128 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-89 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+100 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -102,6 +102,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 278 | First Bad Version | Easy | [Python](leetcode/0278-first-bad-version.py) |
 | 279 | Perfect Squares | Medium | [Python](leetcode/0279-perfect-squares.py) |
 | 300 | Longest Increasing Subsequence | Medium | [Python](leetcode/0300-longest-increasing-subsequence.py) |
+| 303 | Range Sum Query - Immutable | Easy | [Python](leetcode/0303-range-sum-query-immutable.py) |
 | 322 | Coin Change | Medium | [Python](leetcode/0322-coin-change.py) |
 | 344 | Reverse String | Easy | [Python](leetcode/0344-reverse-string.py) |
 | 367 | Valid Perfect Square | Easy | [Python](leetcode/0367-valid-perfect-square.py) |
@@ -113,20 +114,30 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 452 | Minimum Number of Arrows to Burst Balloons | Medium | [Python](leetcode/0452-minimum-number-of-arrows-to-burst-balloons.py) |
 | 518 | Coin Change II | Medium | [Python](leetcode/0518-coin-change-ii.py) |
 | 560 | Subarray Sum Equals K | Medium | [Python](leetcode/0560-subarray-sum-equals-k.py) |
+| 563 | Binary Tree Tilt | Easy | [Python](leetcode/0563-binary-tree-tilt.py) |
 | 611 | Valid Triangle Number | Medium | [Python](leetcode/0611-valid-triangle-number.py) |
 | 658 | Find K Closest Elements | Medium | [Python](leetcode/0658-find-k-closest-elements.py) |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | [Python](leetcode/0668-kth-smallest-number-in-multiplication-table.py) |
+| 671 | Second Minimum Node In a Binary Tree | Easy | [Python](leetcode/0671-second-minimum-node-in-a-binary-tree.py) |
+| 672 | Bulb Switcher II | Medium | [Python](leetcode/0672-bulb-switcher-ii.py) |
+| 706 | Design HashMap | Easy | [Python](leetcode/0706-design-hashmap.py) |
 | 719 | Find K-th Smallest Pair Distance | Hard | [Python](leetcode/0719-find-k-th-smallest-pair-distance.py) |
 | 739 | Daily Temperatures | Medium | [Python](leetcode/0739-daily-temperatures.py) |
 | 740 | Delete and Earn | Medium | [Python](leetcode/0740-delete-and-earn.py) |
 | 744 | Find Smallest Letter Greater Than Target | Easy | [Python](leetcode/0744-find-smallest-letter-greater-than-target.py) |
 | 746 | Min Cost Climbing Stairs | Easy | [Python](leetcode/0746-min-cost-climbing-stairs.py) |
+| 783 | Minimum Distance Between BST Nodes | Easy | [Python](leetcode/0783-minimum-distance-between-bst-nodes.py) |
 | 784 | Letter Case Permutation | Medium | [Python](leetcode/0784-letter-case-permutation.py) |
 | 786 | K-th Smallest Prime Fraction | Hard | [Python](leetcode/0786-k-th-smallest-prime-fraction.py) |
 | 852 | Peak Index in a Mountain Array | Medium | [Python](leetcode/0852-peak-index-in-a-mountain-array.py) |
+| 859 | Buddy Strings | Easy | [Python](leetcode/0859-buddy-strings.py) |
+| 860 | Lemonade Change | Easy | [Python](leetcode/0860-lemonade-change.py) |
 | 867 | Transpose Matrix | Easy | [Python](leetcode/0867-transpose-matrix.py) |
+| 868 | Binary Gap | Easy | [Python](leetcode/0868-binary-gap.py) |
 | 875 | Koko Eating Bananas | Medium | [Python](leetcode/0875-koko-eating-bananas.py) |
+| 876 | Middle of the Linked List | Easy | [Python](leetcode/0876-middle-of-the-linked-list.py) |
 | 878 | Nth Magical Number | Hard | [Python](leetcode/0878-nth-magical-number.py) |
+| 884 | Uncommon Words from Two Sentences | Easy | [Python](leetcode/0884-uncommon-words-from-two-sentences.py) |
 | 912 | Sort an Array | Medium | [Python](leetcode/0912-sort-an-array.py) |
 | 976 | Largest Perimeter Triangle | Easy | [Python](leetcode/0976-largest-perimeter-triangle.py) |
 | 1011 | Capacity To Ship Packages Within D Days | Medium | [Python](leetcode/1011-capacity-to-ship-packages-within-d-days.py) |
