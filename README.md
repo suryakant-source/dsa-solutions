@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-148 Python source files: 128 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+152 Python source files: 132 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-100 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+104 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -92,6 +92,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 198 | House Robber | Medium | [Python](leetcode/0198-house-robber.py) |
 | 200 | Number of Islands | Medium | [Python](leetcode/0200-number-of-islands.py) |
 | 206 | Reverse Linked List | Easy | [Python](leetcode/0206-reverse-linked-list.py) |
+| 211 | Design Add and Search Words Data Structure | Medium | [Python](leetcode/0211-design-add-and-search-words-data-structure.py) |
 | 213 | House Robber II | Medium | [Python](leetcode/0213-house-robber-ii.py) |
 | 216 | Combination Sum III | Medium | [Python](leetcode/0216-combination-sum-iii.py) |
 | 225 | Implement Stack using Queues | Easy | [Python](leetcode/0225-implement-stack-using-queues.py) |
@@ -116,6 +117,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 560 | Subarray Sum Equals K | Medium | [Python](leetcode/0560-subarray-sum-equals-k.py) |
 | 563 | Binary Tree Tilt | Easy | [Python](leetcode/0563-binary-tree-tilt.py) |
 | 611 | Valid Triangle Number | Medium | [Python](leetcode/0611-valid-triangle-number.py) |
+| 648 | Replace Words | Medium | [Python](leetcode/0648-replace-words.py) |
 | 658 | Find K Closest Elements | Medium | [Python](leetcode/0658-find-k-closest-elements.py) |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | [Python](leetcode/0668-kth-smallest-number-in-multiplication-table.py) |
 | 671 | Second Minimum Node In a Binary Tree | Easy | [Python](leetcode/0671-second-minimum-node-in-a-binary-tree.py) |
@@ -144,6 +146,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 1051 | Height Checker | Easy | [Python](leetcode/1051-height-checker.py) |
 | 1200 | Minimum Absolute Difference | Easy | [Python](leetcode/1200-minimum-absolute-difference.py) |
 | 1201 | Ugly Number III | Medium | [Python](leetcode/1201-ugly-number-iii.py) |
+| 1268 | Search Suggestions System | Medium | [Python](leetcode/1268-search-suggestions-system.py) |
 | 1283 | Find the Smallest Divisor Given a Threshold | Medium | [Python](leetcode/1283-find-the-smallest-divisor-given-a-threshold.py) |
 | 1351 | Count Negative Numbers in a Sorted Matrix | Easy | [Python](leetcode/1351-count-negative-numbers-in-a-sorted-matrix.py) |
 | 1356 | Sort Integers by The Number of 1 Bits | Easy | [Python](leetcode/1356-sort-integers-by-the-number-of-1-bits.py) |
@@ -163,7 +166,10 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 2616 | Minimize the Maximum Difference of Pairs | Medium | [Python](leetcode/2616-minimize-the-maximum-difference-of-pairs.py) |
 | 2916 | Subarrays Distinct Element Sum of Squares II | Hard | [Python](leetcode/2916-subarrays-distinct-element-sum-of-squares-ii.py) |
 | 3551 | Minimum Swaps to Sort by Digit Sum | Medium | [Python](leetcode/3551-minimum-swaps-to-sort-by-digit-sum.py) |
+| 3842 | Toggle Light Bulbs | Easy | [Python](leetcode/3842-toggle-light-bulbs.py) |
 
 Only real file changes are committed at their actual commit time. No backdated or empty commits. This is a practice archive, not a claim of unaided problem-solving.
 
 Further solutions will be added as their source files become available.
+
+
