@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-152 Python source files: 132 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+156 Python source files: 136 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-104 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+108 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -122,8 +122,10 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 668 | Kth Smallest Number in Multiplication Table | Hard | [Python](leetcode/0668-kth-smallest-number-in-multiplication-table.py) |
 | 671 | Second Minimum Node In a Binary Tree | Easy | [Python](leetcode/0671-second-minimum-node-in-a-binary-tree.py) |
 | 672 | Bulb Switcher II | Medium | [Python](leetcode/0672-bulb-switcher-ii.py) |
+| 684 | Redundant Connection | Medium | [Python](leetcode/0684-redundant-connection.py) |
 | 706 | Design HashMap | Easy | [Python](leetcode/0706-design-hashmap.py) |
 | 719 | Find K-th Smallest Pair Distance | Hard | [Python](leetcode/0719-find-k-th-smallest-pair-distance.py) |
+| 721 | Accounts Merge | Medium | [Python](leetcode/0721-accounts-merge.py) |
 | 739 | Daily Temperatures | Medium | [Python](leetcode/0739-daily-temperatures.py) |
 | 740 | Delete and Earn | Medium | [Python](leetcode/0740-delete-and-earn.py) |
 | 744 | Find Smallest Letter Greater Than Target | Easy | [Python](leetcode/0744-find-smallest-letter-greater-than-target.py) |
@@ -140,6 +142,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 876 | Middle of the Linked List | Easy | [Python](leetcode/0876-middle-of-the-linked-list.py) |
 | 878 | Nth Magical Number | Hard | [Python](leetcode/0878-nth-magical-number.py) |
 | 884 | Uncommon Words from Two Sentences | Easy | [Python](leetcode/0884-uncommon-words-from-two-sentences.py) |
+| 901 | Online Stock Span | Medium | [Python](leetcode/0901-online-stock-span.py) |
 | 912 | Sort an Array | Medium | [Python](leetcode/0912-sort-an-array.py) |
 | 976 | Largest Perimeter Triangle | Easy | [Python](leetcode/0976-largest-perimeter-triangle.py) |
 | 1011 | Capacity To Ship Packages Within D Days | Medium | [Python](leetcode/1011-capacity-to-ship-packages-within-d-days.py) |
@@ -167,9 +170,8 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 2916 | Subarrays Distinct Element Sum of Squares II | Hard | [Python](leetcode/2916-subarrays-distinct-element-sum-of-squares-ii.py) |
 | 3551 | Minimum Swaps to Sort by Digit Sum | Medium | [Python](leetcode/3551-minimum-swaps-to-sort-by-digit-sum.py) |
 | 3842 | Toggle Light Bulbs | Easy | [Python](leetcode/3842-toggle-light-bulbs.py) |
+| 3894 | Traffic Signal Color | Easy | [Python](leetcode/3894-traffic-signal-color.py) |
 
 Only real file changes are committed at their actual commit time. No backdated or empty commits. This is a practice archive, not a claim of unaided problem-solving.
 
 Further solutions will be added as their source files become available.
-
-
