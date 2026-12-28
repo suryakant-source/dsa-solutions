@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-156 Python source files: 136 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+160 Python source files: 140 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-108 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+112 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -104,6 +104,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 279 | Perfect Squares | Medium | [Python](leetcode/0279-perfect-squares.py) |
 | 300 | Longest Increasing Subsequence | Medium | [Python](leetcode/0300-longest-increasing-subsequence.py) |
 | 303 | Range Sum Query - Immutable | Easy | [Python](leetcode/0303-range-sum-query-immutable.py) |
+| 307 | Range Sum Query - Mutable | Medium | [Python](leetcode/0307-range-sum-query-mutable.py) |
 | 322 | Coin Change | Medium | [Python](leetcode/0322-coin-change.py) |
 | 344 | Reverse String | Easy | [Python](leetcode/0344-reverse-string.py) |
 | 367 | Valid Perfect Square | Easy | [Python](leetcode/0367-valid-perfect-square.py) |
@@ -113,6 +114,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 416 | Partition Equal Subset Sum | Medium | [Python](leetcode/0416-partition-equal-subset-sum.py) |
 | 441 | Arranging Coins | Easy | [Python](leetcode/0441-arranging-coins.py) |
 | 452 | Minimum Number of Arrows to Burst Balloons | Medium | [Python](leetcode/0452-minimum-number-of-arrows-to-burst-balloons.py) |
+| 486 | Predict the Winner | Medium | [Python](leetcode/0486-predict-the-winner.py) |
 | 518 | Coin Change II | Medium | [Python](leetcode/0518-coin-change-ii.py) |
 | 560 | Subarray Sum Equals K | Medium | [Python](leetcode/0560-subarray-sum-equals-k.py) |
 | 563 | Binary Tree Tilt | Easy | [Python](leetcode/0563-binary-tree-tilt.py) |
@@ -140,6 +142,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 868 | Binary Gap | Easy | [Python](leetcode/0868-binary-gap.py) |
 | 875 | Koko Eating Bananas | Medium | [Python](leetcode/0875-koko-eating-bananas.py) |
 | 876 | Middle of the Linked List | Easy | [Python](leetcode/0876-middle-of-the-linked-list.py) |
+| 877 | Stone Game | Medium | [Python](leetcode/0877-stone-game.py) |
 | 878 | Nth Magical Number | Hard | [Python](leetcode/0878-nth-magical-number.py) |
 | 884 | Uncommon Words from Two Sentences | Easy | [Python](leetcode/0884-uncommon-words-from-two-sentences.py) |
 | 901 | Online Stock Span | Medium | [Python](leetcode/0901-online-stock-span.py) |
@@ -171,6 +174,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 3551 | Minimum Swaps to Sort by Digit Sum | Medium | [Python](leetcode/3551-minimum-swaps-to-sort-by-digit-sum.py) |
 | 3842 | Toggle Light Bulbs | Easy | [Python](leetcode/3842-toggle-light-bulbs.py) |
 | 3894 | Traffic Signal Color | Easy | [Python](leetcode/3894-traffic-signal-color.py) |
+| 3964 | Minimum Lights to Illuminate a Road | Medium | [Python](leetcode/3964-minimum-lights-to-illuminate-a-road.py) |
 
 Only real file changes are committed at their actual commit time. No backdated or empty commits. This is a practice archive, not a claim of unaided problem-solving.
 
