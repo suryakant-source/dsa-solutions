@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-160 Python source files: 140 LeetCode and 20 Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+164 source files: 143 Python LeetCode, 1 C++ LeetCode and 20 Python Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-112 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+116 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -92,6 +92,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 198 | House Robber | Medium | [Python](leetcode/0198-house-robber.py) |
 | 200 | Number of Islands | Medium | [Python](leetcode/0200-number-of-islands.py) |
 | 206 | Reverse Linked List | Easy | [Python](leetcode/0206-reverse-linked-list.py) |
+| 208 | Implement Trie (Prefix Tree) | Medium | [Python](leetcode/0208-implement-trie-prefix-tree.py) |
 | 211 | Design Add and Search Words Data Structure | Medium | [Python](leetcode/0211-design-add-and-search-words-data-structure.py) |
 | 213 | House Robber II | Medium | [Python](leetcode/0213-house-robber-ii.py) |
 | 216 | Combination Sum III | Medium | [Python](leetcode/0216-combination-sum-iii.py) |
@@ -124,6 +125,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 668 | Kth Smallest Number in Multiplication Table | Hard | [Python](leetcode/0668-kth-smallest-number-in-multiplication-table.py) |
 | 671 | Second Minimum Node In a Binary Tree | Easy | [Python](leetcode/0671-second-minimum-node-in-a-binary-tree.py) |
 | 672 | Bulb Switcher II | Medium | [Python](leetcode/0672-bulb-switcher-ii.py) |
+| 677 | Map Sum Pairs | Medium | [Python](leetcode/0677-map-sum-pairs.py) |
 | 684 | Redundant Connection | Medium | [Python](leetcode/0684-redundant-connection.py) |
 | 706 | Design HashMap | Easy | [Python](leetcode/0706-design-hashmap.py) |
 | 719 | Find K-th Smallest Pair Distance | Hard | [Python](leetcode/0719-find-k-th-smallest-pair-distance.py) |
@@ -135,6 +137,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 783 | Minimum Distance Between BST Nodes | Easy | [Python](leetcode/0783-minimum-distance-between-bst-nodes.py) |
 | 784 | Letter Case Permutation | Medium | [Python](leetcode/0784-letter-case-permutation.py) |
 | 786 | K-th Smallest Prime Fraction | Hard | [Python](leetcode/0786-k-th-smallest-prime-fraction.py) |
+| 820 | Short Encoding of Words | Medium | [Python](leetcode/0820-short-encoding-of-words.py) |
 | 852 | Peak Index in a Mountain Array | Medium | [Python](leetcode/0852-peak-index-in-a-mountain-array.py) |
 | 859 | Buddy Strings | Easy | [Python](leetcode/0859-buddy-strings.py) |
 | 860 | Lemonade Change | Easy | [Python](leetcode/0860-lemonade-change.py) |
@@ -171,6 +174,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 2560 | House Robber IV | Medium | [Python](leetcode/2560-house-robber-iv.py) |
 | 2616 | Minimize the Maximum Difference of Pairs | Medium | [Python](leetcode/2616-minimize-the-maximum-difference-of-pairs.py) |
 | 2916 | Subarrays Distinct Element Sum of Squares II | Hard | [Python](leetcode/2916-subarrays-distinct-element-sum-of-squares-ii.py) |
+| 3530 | Maximum Profit from Valid Topological Order in DAG | Hard | [C++](leetcode/3530-maximum-profit-from-valid-topological-order-in-dag.cpp) |
 | 3551 | Minimum Swaps to Sort by Digit Sum | Medium | [Python](leetcode/3551-minimum-swaps-to-sort-by-digit-sum.py) |
 | 3842 | Toggle Light Bulbs | Easy | [Python](leetcode/3842-toggle-light-bulbs.py) |
 | 3894 | Traffic Signal Color | Easy | [Python](leetcode/3894-traffic-signal-color.py) |
