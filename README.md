@@ -4,7 +4,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## Archive
 
-164 source files: 143 Python LeetCode, 1 C++ LeetCode and 20 Python Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
+167 source files: 146 Python LeetCode, 1 C++ LeetCode and 20 Python Codeforces. Files are organized by site and problem slug or ID; newer LeetCode files are named `NNNN-title.py`.
 
 | Site | Problem | Code |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 
 ## LeetCode (numbered, with difficulty)
 
-116 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
+119 accepted solutions. Each file starts with a comment header (number, title, difficulty, approach, complexity; solve date where recorded). All were submitted and accepted on LeetCode.
 
 | # | Title | Difficulty | Code |
 | ---: | :--- | :--- | :--- |
@@ -130,6 +130,8 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 706 | Design HashMap | Easy | [Python](leetcode/0706-design-hashmap.py) |
 | 719 | Find K-th Smallest Pair Distance | Hard | [Python](leetcode/0719-find-k-th-smallest-pair-distance.py) |
 | 721 | Accounts Merge | Medium | [Python](leetcode/0721-accounts-merge.py) |
+| 729 | My Calendar I | Medium | [Python](leetcode/0729-my-calendar-i.py) |
+| 731 | My Calendar II | Medium | [Python](leetcode/0731-my-calendar-ii.py) |
 | 739 | Daily Temperatures | Medium | [Python](leetcode/0739-daily-temperatures.py) |
 | 740 | Delete and Earn | Medium | [Python](leetcode/0740-delete-and-earn.py) |
 | 744 | Find Smallest Letter Greater Than Target | Easy | [Python](leetcode/0744-find-smallest-letter-greater-than-target.py) |
@@ -165,6 +167,7 @@ LeetCode and Codeforces practice solutions, prepared with an AI-assisted workflo
 | 1608 | Special Array With X Elements Greater Than or Equal X | Easy | [Python](leetcode/1608-special-array-with-x-elements-greater-than-or-equal-x.py) |
 | 1636 | Sort Array by Increasing Frequency | Easy | [Python](leetcode/1636-sort-array-by-increasing-frequency.py) |
 | 1870 | Minimum Speed to Arrive on Time | Medium | [Python](leetcode/1870-minimum-speed-to-arrive-on-time.py) |
+| 2053 | Kth Distinct String in an Array | Easy | [Python](leetcode/2053-kth-distinct-string-in-an-array.py) |
 | 2064 | Minimized Maximum of Products Distributed to Any Store | Medium | [Python](leetcode/2064-minimized-maximum-of-products-distributed-to-any-store.py) |
 | 2089 | Find Target Indices After Sorting Array | Easy | [Python](leetcode/2089-find-target-indices-after-sorting-array.py) |
 | 2187 | Minimum Time to Complete Trips | Medium | [Python](leetcode/2187-minimum-time-to-complete-trips.py) |
